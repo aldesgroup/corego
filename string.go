@@ -2,6 +2,7 @@ package core
 
 import (
 	"bytes"
+	"encoding/json"
 	"math/rand"
 	"strings"
 	"sync"
@@ -341,4 +342,16 @@ func NormalizeAndCapOnce(str string) (result string, err error) {
 	defer release()
 
 	return normalizer.ToUpper(str)
+}
+
+// ------------------------------------------------------------------------------------------------
+// Some printing utils, for debugging purposes mainly
+// ------------------------------------------------------------------------------------------------
+
+func MustJson(obj any) string {
+	bytes, err := json.MarshalIndent(obj, "", "  ")
+	if err != nil {
+		panic(err)
+	}
+	return string(bytes)
 }

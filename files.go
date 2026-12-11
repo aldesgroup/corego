@@ -118,7 +118,7 @@ func WriteBytesToFile(filename string, bytes []byte) {
 
 // WriteStringToFile writes the given string to the file with the given path
 func WriteStringToFile(filename string, content string, params ...any) {
-	WriteBytesToFile(filename, []byte(fmt.Sprintf(content, params...)))
+	WriteBytesToFile(filename, fmt.Appendf(nil, content, params...))
 }
 
 // WriteJsonObjToFile writes the given JSON object to the file with the given path
